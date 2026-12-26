@@ -473,6 +473,54 @@
   .send:disabled{ opacity:.35; box-shadow:none; cursor:default; }
   .composer.disabled .field{ opacity:.75; }
 
+
+  /* ============ VOICE NOTES ============ */
+  .mic-btn{ flex:0 0 46px !important; width:46px; height:46px; border-radius:50%;
+    border:1px solid rgba(74,222,128,.55);
+    background:rgba(34,197,94,.16); color:#4ade80;
+    display:grid !important; visibility:visible !important; opacity:1;
+    place-items:center; cursor:pointer; position:relative; z-index:2;
+    box-shadow:0 6px 18px rgba(34,197,94,.25);
+    transition:transform .15s, opacity .2s, background .2s; }
+  .mic-btn svg{ width:20px; height:20px; }
+  .mic-btn:active{ transform:scale(.93); }
+  .mic-btn:disabled{ opacity:.35; cursor:default; }
+  .voice-bar{ flex:none; display:none; align-items:center; gap:10px;
+    padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);
+    background:rgba(8,12,22,.85); border-top:1px solid var(--line);
+    -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); }
+  .voice-bar.show{ display:flex; animation:msgIn .25s both; }
+  .vb-dot{ flex:none; width:11px; height:11px; border-radius:50%; background:#ef4444;
+    box-shadow:0 0 12px rgba(239,68,68,.8); animation:vbBlink 1s ease-in-out infinite; }
+  @keyframes vbBlink{ 0%,100%{opacity:1;} 50%{opacity:.25;} }
+  .vb-time{ flex:none; font-size:15px; font-weight:700; color:#f1f6ff; font-variant-numeric:tabular-nums; min-width:44px; }
+  .vb-hint{ flex:1; min-width:0; font-size:12.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .vb-btn{ flex:none; height:40px; padding:0 16px; border-radius:999px; border:1px solid var(--line-2);
+    background:rgba(255,255,255,.06); color:#e6eeff; font-size:13px; font-weight:700; cursor:pointer; }
+  .vb-btn:active{ transform:scale(.95); }
+  .vb-btn.primary{ background:var(--grad); border:0; color:#fff; box-shadow:0 8px 22px rgba(59,130,246,.42); }
+  .vb-btn.danger{ color:#fda4a4; background:rgba(248,113,113,.1); border-color:rgba(248,113,113,.3); }
+  .vb-play{ flex:none; width:42px; height:42px; border-radius:50%; border:0; cursor:pointer;
+    background:var(--grad); color:#fff; display:grid; place-items:center;
+    box-shadow:0 8px 22px rgba(59,130,246,.42); }
+  .vb-play svg{ width:18px; height:18px; }
+  .vb-track{ flex:1; min-width:0; height:6px; border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden; }
+  .vb-fill{ height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#3b82f6,#22d3ee); }
+  .msg.voice{ min-width:210px; }
+  .voice-row{ display:flex; align-items:center; gap:10px; }
+  .voice-play{ flex:none; width:38px; height:38px; border-radius:50%; border:0; cursor:pointer;
+    display:grid; place-items:center; background:rgba(255,255,255,.22); color:#fff; }
+  .msg.them .voice-play{ background:rgba(59,130,246,.35); }
+  .voice-play svg{ width:16px; height:16px; }
+  .voice-play:active{ transform:scale(.92); }
+  .voice-main{ flex:1; min-width:0; }
+  .voice-wave{ position:relative; display:flex; align-items:center; gap:2px; height:26px; }
+  .voice-wave i{ flex:1; min-width:2px; border-radius:2px; background:rgba(255,255,255,.35); }
+  .msg.them .voice-wave i{ background:rgba(148,184,255,.4); }
+  .voice-wave i.on{ background:#fff; }
+  .msg.them .voice-wave i.on{ background:#7dd3fc; }
+  .voice-dur{ font-size:11.5px; font-variant-numeric:tabular-nums; opacity:.85; margin-top:2px; }
+
   /* ============ TOAST ============ */
   .toast{
     position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom) + 88px);
@@ -491,6 +539,39 @@
   }
   .toast.show{ opacity:1; transform:translate(-50%, 0); }
   .toast svg{ width:16px; height:16px; color:#7dd3fc; flex:none; }
+
+  /* ============ LIVE VOICE CALL ============ */
+  .act.call{ color:#fff; background:linear-gradient(135deg,#22c55e,#16a34a); border-color:rgba(34,197,94,.5);
+    box-shadow:0 6px 18px rgba(34,197,94,.35); padding:0 10px; }
+  .act.call svg{ width:15px; height:15px; }
+  .act.call:disabled{ opacity:.4; box-shadow:none; cursor:default; }
+  .call-ui{ position:fixed; inset:0; z-index:80; display:none; flex-direction:column; align-items:center;
+    justify-content:center; gap:14px; padding:24px; text-align:center;
+    background:rgba(5,8,16,.88); -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); }
+  .call-ui.show{ display:flex; animation:msgIn .25s both; }
+  .call-avatar{ width:104px; height:104px; border-radius:50%; display:grid; place-items:center; color:#dbeafe;
+    background:linear-gradient(135deg, rgba(59,130,246,.45), rgba(34,211,238,.3));
+    border:1px solid rgba(255,255,255,.16); box-shadow:0 0 0 0 rgba(34,197,94,.45); }
+  .call-avatar svg{ width:46px; height:46px; }
+  .call-ui.ringing .call-avatar{ animation:callPulse 1.4s ease-out infinite; }
+  @keyframes callPulse{ 0%{ box-shadow:0 0 0 0 rgba(34,197,94,.45);} 100%{ box-shadow:0 0 0 34px rgba(34,197,94,0);} }
+  .call-name{ font-size:22px; font-weight:800; color:#f1f6ff; }
+  .call-status{ font-size:14px; color:var(--muted); min-height:20px; }
+  .call-debug{ font-size:11px; color:#64748b; min-height:14px; font-variant-numeric:tabular-nums; }
+  .call-timer{ font-size:15px; font-weight:700; color:#4ade80; font-variant-numeric:tabular-nums; min-height:20px; }
+  .call-btns{ display:flex; align-items:center; gap:18px; margin-top:12px; }
+  .call-btn{ display:flex; flex-direction:column; align-items:center; gap:7px; border:0; background:transparent;
+    color:#c5d2ec; font-size:12px; font-weight:600; cursor:pointer; }
+  .call-btn .cb-ico{ width:60px; height:60px; border-radius:50%; display:grid; place-items:center; color:#fff;
+    transition:transform .12s, background .2s; }
+  .call-btn:active .cb-ico{ transform:scale(.92); }
+  .call-btn svg{ width:26px; height:26px; }
+  .call-btn.accept .cb-ico{ background:linear-gradient(135deg,#22c55e,#16a34a); box-shadow:0 10px 26px rgba(34,197,94,.45); }
+  .call-btn.decline .cb-ico, .call-btn.hangup .cb-ico{ background:linear-gradient(135deg,#ef4444,#dc2626); box-shadow:0 10px 26px rgba(239,68,68,.4); }
+  .call-btn.hangup .cb-ico svg{ transform:rotate(135deg); }
+  .call-btn.mute .cb-ico{ background:rgba(255,255,255,.1); border:1px solid var(--line-2); }
+  .call-btn.mute.muted .cb-ico{ background:#f59e0b; color:#1c1206; }
+  .call-btn[hidden]{ display:none; }
 
   @media (max-width:365px){
     .act svg{ display:none; }
@@ -657,6 +738,12 @@
       </div>
 
       <div class="actions">
+        <button type="button" class="act call" id="call-btn" aria-label="Voice call">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span data-i18n="call">通话</span>
+        </button>
         <button type="button" class="act" id="report-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 21V4"/><path d="M5 5h12l-2.5 4L17 13H5"/>
@@ -686,11 +773,25 @@
       <div class="rb-txt"><b id="reply-bar-label"></b><span id="reply-bar-text"></span></div>
       <button type="button" id="reply-cancel" aria-label="Cancel reply">✕</button>
     </div>
+    <div class="voice-bar" id="voice-bar" role="group" aria-label="Voice note">
+      <span class="vb-dot" id="vb-dot" aria-hidden="true"></span>
+      <button type="button" class="vb-play" id="vb-play" hidden aria-label="Play">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <span class="vb-time" id="vb-time">0:00</span>
+      <span class="vb-hint" id="vb-hint"></span>
+      <span class="vb-track" id="vb-track" hidden><span class="vb-fill" id="vb-fill" style="display:block"></span></span>
+      <button type="button" class="vb-btn danger" id="vb-cancel"></button>
+      <button type="button" class="vb-btn primary" id="vb-action"></button>
+    </div>
     <form class="composer" id="composer" autocomplete="off">
       <label class="field">
         <span class="sr-only" data-i18n="inputLabel">输入消息</span>
         <input id="input" type="text" maxlength="1000" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="说点什么…">
       </label>
+      <button type="button" class="mic-btn" id="mic-btn" aria-label="Record voice note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      </button>
       <button type="submit" class="send" id="send-btn" aria-label="Send">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21.5 3.5L2.5 10.8l7.2 2.5 2.5 7.2 9.3-17z"/><path d="M21.5 3.5L9.7 13.3"/>
@@ -699,6 +800,37 @@
     </form>
   </div>
 </section>
+
+<div id="call-ui" class="call-ui" role="dialog" aria-modal="true" aria-label="Voice call">
+  <div class="call-avatar" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+    </svg>
+  </div>
+  <div class="call-name" data-i18n="stranger">陌生人</div>
+  <div class="call-status" id="call-status"></div>
+  <div class="call-timer" id="call-timer"></div>
+  <div class="call-debug" id="call-debug"></div>
+  <div class="call-btns">
+    <button type="button" class="call-btn mute" id="call-mute-btn" hidden>
+      <span class="cb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></span>
+      <span id="call-mute-label"></span>
+    </button>
+    <button type="button" class="call-btn decline" id="call-decline-btn" hidden>
+      <span class="cb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <span id="call-decline-label"></span>
+    </button>
+    <button type="button" class="call-btn accept" id="call-accept-btn" hidden>
+      <span class="cb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <span id="call-accept-label"></span>
+    </button>
+    <button type="button" class="call-btn hangup" id="call-hangup-btn" hidden>
+      <span class="cb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <span id="call-hangup-label"></span>
+    </button>
+  </div>
+  <audio id="call-remote" autoplay playsinline></audio>
+</div>
 
 <div id="msg-menu" class="msg-menu" role="menu" aria-hidden="true">
   <div class="mm-reactions" id="mm-reactions"></div>
@@ -733,6 +865,8 @@
        -> {type:"leave"}             end the chat / cancel searching
        -> {type:"report"}            report the stranger
        <- {type:"left"}              stranger left the chat
+       <-> {type:"call", kind, callId, sdp?, candidate?}  live voice (WebRTC) signaling
+       <-> {type:"voice", id, seq, total, mime, duration, data}  voice note base64 chunks, relay only, never stored
      ===================================================================== */
   const SERVER_URL = "wss://tapetalk.onchain-circuit.workers.dev/ws";
 
@@ -765,7 +899,18 @@
       toastServer: '服务器正在启动，请稍后再试',
       toastReported: '已收到举报，感谢你',
       reply: '回复', deleteMsg: '删除', deleted: '消息已删除',
-      replyingTo: '回复', you: '你'
+      replyingTo: '回复', you: '你',
+      call: '通话', callIncoming: '对方想和你语音通话', callCalling: '正在呼叫…',
+      callConnecting: '正在连接…', callActive: '通话中', callAccept: '接听',
+      callDecline: '拒绝', callHangup: '挂断', callCancel: '取消',
+      callMute: '静音', callUnmute: '取消静音',
+      callDeclined: '对方拒绝了通话', callEnded: '通话结束', callNoAnswer: '对方没有接听',
+      callMicDenied: '需要麦克风权限才能通话', callUnsupported: '这个浏览器不支持语音通话',
+      callFailed: '连接失败：网络拦截了直连，换 WiFi 再试', callRetrying: '网络不通，正在重试…', callBusy: '对方正在通话中',
+      voiceNote: '语音消息', voiceRecording: '正在录音…最长 60 秒', voiceStop: '停止',
+      voiceSend: '发送', voiceCancel: '取消', voiceDelete: '删除', voicePlay: '播放', voicePause: '暂停',
+      voiceMicDenied: '需要麦克风权限才能录语音', voiceUnsupported: '这个浏览器不支持录音',
+      voiceTooShort: '录音太短了', voiceTooLarge: '语音太大了，发不出去', voiceLeft: '对方已离开，语音没有发送'
     },
     en: {
       title: 'TapeTalk · Talk to one random stranger',
@@ -795,7 +940,18 @@
       toastServer: 'Server is waking up, try again',
       toastReported: 'Reported. Thank you.',
       reply: 'Reply', deleteMsg: 'Delete', deleted: 'Message deleted',
-      replyingTo: 'Replying to', you: 'You'
+      replyingTo: 'Replying to', you: 'You',
+      call: 'Call', callIncoming: 'Stranger wants a voice call', callCalling: 'Calling…',
+      callConnecting: 'Connecting…', callActive: 'In call', callAccept: 'Accept',
+      callDecline: 'Decline', callHangup: 'End', callCancel: 'Cancel',
+      callMute: 'Mute', callUnmute: 'Unmute',
+      callDeclined: 'Stranger declined the call', callEnded: 'Call ended', callNoAnswer: 'No answer',
+      callMicDenied: 'Microphone permission is needed for calls', callUnsupported: 'This browser does not support voice calls',
+      callFailed: 'Could not connect: network blocks direct calls, try WiFi', callRetrying: 'Network stuck, retrying…', callBusy: 'Stranger is busy',
+      voiceNote: 'Voice note', voiceRecording: 'Recording… up to 60s', voiceStop: 'Stop',
+      voiceSend: 'Send', voiceCancel: 'Cancel', voiceDelete: 'Delete', voicePlay: 'Play', voicePause: 'Pause',
+      voiceMicDenied: 'Microphone permission is needed to record', voiceUnsupported: 'This browser does not support recording',
+      voiceTooShort: 'Recording too short', voiceTooLarge: 'Voice note too large to send', voiceLeft: 'Stranger left, voice note not sent'
     }
   };
 
@@ -821,6 +977,14 @@
   var reportBtn = $('report-btn'), newBtn = $('new-btn'), endBtn = $('end-btn');
   var replyBar = $('reply-bar'), replyBarLabel = $('reply-bar-label'), replyBarText = $('reply-bar-text');
   var replyCancelBtn = $('reply-cancel');
+  var callBtn = $('call-btn'), callUi = $('call-ui'), callStatusEl = $('call-status'), callTimerEl = $('call-timer');
+  var callAcceptBtn = $('call-accept-btn'), callDeclineBtn = $('call-decline-btn');
+  var callHangupBtn = $('call-hangup-btn'), callMuteBtn = $('call-mute-btn'), callRemote = $('call-remote');
+  var callDebugEl = $('call-debug');
+  var micBtn = $('mic-btn'), voiceBar = $('voice-bar'), vbDot = $('vb-dot');
+  var vbPlayBtn = $('vb-play'), vbTime = $('vb-time'), vbHint = $('vb-hint');
+  var vbTrack = $('vb-track'), vbFill = $('vb-fill');
+  var vbCancelBtn = $('vb-cancel'), vbActionBtn = $('vb-action');
   var msgMenu = $('msg-menu'), mmReactions = $('mm-reactions');
   var mmReplyBtn = $('mm-reply'), mmDeleteBtn = $('mm-delete');
 
@@ -882,6 +1046,8 @@
     sendBtn.disabled = strangerLeft;
     composerEl.classList.toggle('disabled', strangerLeft);
     sendBtn.setAttribute('aria-label', t('sendAria'));
+    if (callBtn) callBtn.disabled = strangerLeft || callState !== 'idle';
+    if (micBtn) micBtn.disabled = strangerLeft || voiceState !== 'idle';
   }
 
   function applyLang() {
@@ -899,6 +1065,8 @@
     updateStatus();
     updatePlaceholder();
     refreshDynamicText();
+    refreshCallUi();
+    refreshVoiceBar();
   }
 
   function setLang(next) {
@@ -927,6 +1095,15 @@
   }
 
   function clearMessages() {
+    stopVoicePlayback();
+    Object.keys(msgStore).forEach(function (id) {
+      var rec = msgStore[id];
+      if (rec.voice) {
+        try { rec.voice.audio.pause(); } catch (e) {}
+        try { URL.revokeObjectURL(rec.voice.url); } catch (e) {}
+      }
+    });
+    voiceIncoming = {};
     Array.prototype.slice.call(messagesEl.children).forEach(function (n) {
       if (n !== typingEl) messagesEl.removeChild(n);
     });
@@ -978,7 +1155,7 @@
       var rec = msgStore[id];
       if (rec.deleted) {
         var txt = rec.el.querySelector('.txt');
-        if (txt) txt.textContent = t('deleted');
+        if (txt) { txt.style.display = ''; txt.textContent = t('deleted'); }
       }
       if (rec.quote) {
         var b = rec.el.querySelector('.quote b');
@@ -1066,8 +1243,14 @@
     rec.reactions = { me: null, them: null };
     var q = rec.el.querySelector('.quote');
     if (q) rec.el.removeChild(q);
+    if (rec.voice) {
+      try { rec.voice.audio.pause(); } catch (e) {}
+      if (voicePlaying && voicePlaying.audio === rec.voice.audio) voicePlaying = null;
+      var vrow = rec.el.querySelector('.voice-row');
+      if (vrow) rec.el.removeChild(vrow);
+    }
     var txt = rec.el.querySelector('.txt');
-    if (txt) txt.textContent = t('deleted');
+    if (txt) { txt.style.display = ''; txt.textContent = t('deleted'); }
     rec.el.classList.add('deleted');
     renderReactions(rec);
     if (replyTarget && replyTarget.id === id) clearReply();
@@ -1272,6 +1455,12 @@
       case 'typing':
         if (view === 'chat' && !strangerLeft) showTyping();
         break;
+      case 'call':
+        handleCallSignal(msg);
+        break;
+      case 'voice':
+        handleVoiceChunk(msg);
+        break;
       case 'left':
       case 'stranger_left':
       case 'partner_left':
@@ -1331,12 +1520,16 @@
   }
 
   function cancelSearch() {
+    cleanupVoiceNote();
+    cleanupCall();
     stopTyping();
     wsSend({ type: 'leave' });
     showScreen('home');
   }
 
   function enterChat() {
+    cleanupVoiceNote();
+    cleanupCall();
     stopTyping();
     hideTyping();
     strangerLeft = false;
@@ -1352,6 +1545,9 @@
   }
 
   function partnerLeft() {
+    if (voiceState !== 'idle') cleanupVoiceNote('voiceLeft');
+    voiceIncoming = {};
+    endCallLocal(null, callState !== 'idle' ? 'callEnded' : null);
     strangerLeft = true;
     clearReply();
     hideMsgMenu();
@@ -1365,6 +1561,8 @@
 
   function startNew() {
     if (busy) return;
+    cleanupVoiceNote();
+    endCallLocal('hangup', null);
     busy = true;
     stopTyping();
     hideTyping();
@@ -1381,6 +1579,8 @@
   }
 
   function endChat() {
+    cleanupVoiceNote();
+    endCallLocal('hangup', null);
     clearReply();
     hideMsgMenu();
     stopTyping();
@@ -1391,6 +1591,8 @@
   }
 
   function reportUser() {
+    cleanupVoiceNote();
+    endCallLocal('hangup', null);
     if (wsSend({ type: 'report' })) showToast(t('toastReported'));
     else showToast(t('toastServer'));
   }
@@ -1433,6 +1635,693 @@
       inputEl.value = '';
       focusInput();
     }
+  }
+  /* ---------- recorded voice notes ---------- */
+  // Tap mic -> record (max 60s) -> preview -> send. Audio travels as
+  // base64 chunks over the chat WebSocket, relayed to the matched partner
+  // only; the server stores nothing.
+  var VOICE_MAX_MS = 60000, VOICE_CHUNK_BYTES = 49152, VOICE_MAX_BYTES = 800000;
+  var voiceState = 'idle'; // idle|recording|preview
+  var voiceRecorder = null, voiceStream = null, voiceChunks = [], voiceMime = '';
+  var voiceStartedAt = 0, voiceTimerInt = null, voiceCancelled = false;
+  var voicePreview = null; // {blob,url,duration,audio}
+  var voiceIncoming = {};  // id -> {parts:[],total,mime,duration,at}
+  var voicePlaying = null; // {audio,btn,bars,durEl,duration}
+
+  function fmtVoiceDur(sec) {
+    sec = Math.max(0, Math.round(sec || 0));
+    return Math.floor(sec / 60) + ':' + pad2(sec % 60);
+  }
+  function voiceSupported() {
+    return !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  }
+  function pickVoiceMime() {
+    var candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/ogg'];
+    for (var i = 0; i < candidates.length; i++) {
+      try { if (window.MediaRecorder.isTypeSupported(candidates[i])) return candidates[i]; } catch (e) {}
+    }
+    return '';
+  }
+  function refreshVoiceBar() {
+    if (!voiceBar) return;
+    var show = voiceState !== 'idle';
+    voiceBar.classList.toggle('show', show);
+    if (composerEl) composerEl.style.display = show ? 'none' : '';
+    if (micBtn) { micBtn.disabled = strangerLeft || voiceState !== 'idle'; micBtn.setAttribute('aria-label', t('voiceNote')); }
+    if (!show) return;
+    var recording = voiceState === 'recording';
+    vbDot.style.display = recording ? '' : 'none';
+    vbPlayBtn.hidden = recording;
+    vbTrack.hidden = recording;
+    vbHint.style.display = recording ? '' : 'none';
+    vbHint.textContent = t('voiceRecording');
+    vbCancelBtn.textContent = recording ? t('voiceCancel') : t('voiceDelete');
+    vbActionBtn.textContent = recording ? t('voiceStop') : t('voiceSend');
+    if (!recording && voicePreview) vbTime.textContent = fmtVoiceDur(voicePreview.duration);
+  }
+  function stopVoiceStream() {
+    if (voiceStream) {
+      voiceStream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) {} });
+      voiceStream = null;
+    }
+  }
+  function cleanupVoiceNote(toastKey) {
+    clearInterval(voiceTimerInt); voiceTimerInt = null;
+    voiceCancelled = true;
+    if (voiceRecorder && voiceRecorder.state !== 'inactive') {
+      try { voiceRecorder.stop(); } catch (e) {}
+    }
+    voiceRecorder = null;
+    stopVoiceStream();
+    if (voicePreview) {
+      if (voicePreview.audio) { try { voicePreview.audio.pause(); } catch (e) {} }
+      if (voicePreview.url) { try { URL.revokeObjectURL(voicePreview.url); } catch (e) {} }
+      voicePreview = null;
+    }
+    voiceState = 'idle';
+    refreshVoiceBar();
+    if (toastKey) showToast(t(toastKey));
+  }
+  function startRecording() {
+    if (voiceState !== 'idle' || strangerLeft || view !== 'chat') return;
+    if (!voiceSupported()) { showToast(t('voiceUnsupported')); return; }
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
+      .then(function (stream) {
+        if (strangerLeft || view !== 'chat') {
+          stream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) {} });
+          return;
+        }
+        voiceStream = stream;
+        voiceMime = pickVoiceMime();
+        var opts = { audioBitsPerSecond: 32000 };
+        if (voiceMime) opts.mimeType = voiceMime;
+        try { voiceRecorder = new window.MediaRecorder(stream, opts); }
+        catch (e) {
+          try { voiceRecorder = new window.MediaRecorder(stream); voiceMime = voiceRecorder.mimeType || ''; }
+          catch (e2) { stopVoiceStream(); showToast(t('voiceUnsupported')); return; }
+        }
+        if (!voiceMime) voiceMime = voiceRecorder.mimeType || 'audio/webm';
+        voiceChunks = [];
+        voiceCancelled = false;
+        voiceRecorder.ondataavailable = function (ev) {
+          if (ev.data && ev.data.size) voiceChunks.push(ev.data);
+        };
+        voiceRecorder.onstop = onRecordingStopped;
+        voiceRecorder.start(250);
+        voiceState = 'recording';
+        voiceStartedAt = Date.now();
+        vbTime.textContent = '0:00';
+        refreshVoiceBar();
+        clearInterval(voiceTimerInt);
+        voiceTimerInt = setInterval(function () {
+          var elapsed = Date.now() - voiceStartedAt;
+          vbTime.textContent = fmtVoiceDur(elapsed / 1000);
+          if (elapsed >= VOICE_MAX_MS) stopRecording();
+        }, 200);
+        if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
+      })
+      .catch(function () { showToast(t('voiceMicDenied')); });
+  }
+  function stopRecording() {
+    if (voiceState !== 'recording' || !voiceRecorder) return;
+    clearInterval(voiceTimerInt); voiceTimerInt = null;
+    if (voiceRecorder.state !== 'inactive') {
+      try { voiceRecorder.stop(); } catch (e) { onRecordingStopped(); }
+    } else onRecordingStopped();
+  }
+  function onRecordingStopped() {
+    var duration = Math.min(60, (Date.now() - voiceStartedAt) / 1000);
+    stopVoiceStream();
+    voiceRecorder = null;
+    if (voiceCancelled) { voiceCancelled = false; voiceChunks = []; return; }
+    if (voiceState !== 'recording') return;
+    var blob = new Blob(voiceChunks, { type: voiceMime || 'audio/webm' });
+    voiceChunks = [];
+    if (duration < 0.6 || !blob.size) {
+      voiceState = 'idle'; refreshVoiceBar(); showToast(t('voiceTooShort')); return;
+    }
+    if (blob.size > VOICE_MAX_BYTES) {
+      voiceState = 'idle'; refreshVoiceBar(); showToast(t('voiceTooLarge')); return;
+    }
+    var url = URL.createObjectURL(blob);
+    var audio = new Audio(url);
+    audio.preload = 'metadata';
+    voicePreview = { blob: blob, url: url, duration: duration, audio: audio, mime: (voiceMime || blob.type || 'audio/webm').split(';')[0] };
+    voiceState = 'preview';
+    vbFill.style.width = '0%';
+    setVbPlayIcon(false);
+    audio.addEventListener('timeupdate', function () {
+      if (!voicePreview || voicePreview.audio !== audio) return;
+      var d = voicePreview.duration || audio.duration || 1;
+      vbFill.style.width = Math.min(100, (audio.currentTime / d) * 100) + '%';
+      vbTime.textContent = fmtVoiceDur(audio.currentTime) + ' / ' + fmtVoiceDur(d);
+    });
+    audio.addEventListener('ended', function () {
+      setVbPlayIcon(false);
+      vbFill.style.width = '0%';
+      if (voicePreview) vbTime.textContent = fmtVoiceDur(voicePreview.duration);
+    });
+    refreshVoiceBar();
+  }
+  function setVbPlayIcon(playing) {
+    vbPlayBtn.innerHTML = playing
+      ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    vbPlayBtn.setAttribute('aria-label', t(playing ? 'voicePause' : 'voicePlay'));
+  }
+  function togglePreviewPlay() {
+    if (!voicePreview || !voicePreview.audio) return;
+    var audio = voicePreview.audio;
+    if (audio.paused) {
+      stopVoicePlayback();
+      var pr = audio.play();
+      if (pr && pr.catch) pr.catch(function () {});
+      setVbPlayIcon(true);
+    } else {
+      audio.pause();
+      setVbPlayIcon(false);
+    }
+  }
+  function blobToBase64Chunks(blob) {
+    return blob.arrayBuffer().then(function (buf) {
+      var bytes = new Uint8Array(buf), chunks = [];
+      for (var off = 0; off < bytes.length; off += VOICE_CHUNK_BYTES) {
+        var slice = bytes.subarray(off, Math.min(off + VOICE_CHUNK_BYTES, bytes.length));
+        var bin = '';
+        for (var i = 0; i < slice.length; i += 8192) {
+          bin += String.fromCharCode.apply(null, slice.subarray(i, Math.min(i + 8192, slice.length)));
+        }
+        chunks.push(btoa(bin));
+      }
+      return chunks;
+    });
+  }
+  function sendVoiceNote() {
+    if (voiceState !== 'preview' || !voicePreview) return;
+    if (strangerLeft) { cleanupVoiceNote('voiceLeft'); return; }
+    var preview = voicePreview;
+    if (preview.audio) { try { preview.audio.pause(); } catch (e) {} }
+    blobToBase64Chunks(preview.blob).then(function (chunks) {
+      if (strangerLeft) { cleanupVoiceNote('voiceLeft'); return; }
+      var id = genMsgId();
+      var ok = true;
+      for (var i = 0; i < chunks.length; i++) {
+        if (!wsSend({ type: 'voice', id: id, seq: i, total: chunks.length,
+                      mime: preview.mime, duration: Math.round(preview.duration * 10) / 10,
+                      data: chunks[i] })) { ok = false; break; }
+      }
+      if (!ok) { showToast(t('toastServer')); return; }
+      // Keep the preview blob URL alive for our own bubble.
+      voicePreview = null;
+      voiceState = 'idle';
+      refreshVoiceBar();
+      appendVoiceMessage('me', preview.url, preview.duration, { id: id });
+      clearReply();
+    }).catch(function () { showToast(t('toastServer')); });
+  }
+  function stopVoicePlayback() {
+    if (!voicePlaying) return;
+    try { voicePlaying.audio.pause(); } catch (e) {}
+    setVoicePlayIcon(voicePlaying.btn, false);
+    voicePlaying = null;
+  }
+  function setVoicePlayIcon(btn, playing) {
+    btn.innerHTML = playing
+      ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    btn.setAttribute('aria-label', t(playing ? 'voicePause' : 'voicePlay'));
+  }
+  function appendVoiceMessage(who, url, duration, opts) {
+    hideTyping();
+    opts = opts || {};
+    var id = (typeof opts.id === 'string' && opts.id) ? opts.id : genMsgId();
+    var label = '🎤 ' + fmtVoiceDur(duration);
+    var wrap = document.createElement('div');
+    wrap.className = 'msg voice ' + (who === 'me' ? 'me' : 'them');
+    wrap.setAttribute('data-msg-id', id);
+    var quote = null;
+    if (opts.replyTo && typeof opts.replyTo.text === 'string' && opts.replyTo.text) {
+      quote = { id: opts.replyTo.id || null, text: opts.replyTo.text.slice(0, 300),
+                from: opts.replyTo.from === 'me' ? 'me' : 'them' };
+      var q = document.createElement('span');
+      q.className = 'quote';
+      var qb = document.createElement('b');
+      qb.textContent = quoteLabel(quote.from);
+      q.appendChild(qb);
+      q.appendChild(document.createTextNode(quote.text));
+      wrap.appendChild(q);
+    }
+    var row = document.createElement('div');
+    row.className = 'voice-row';
+    var playBtn = document.createElement('button');
+    playBtn.type = 'button';
+    playBtn.className = 'voice-play';
+    setVoicePlayIcon(playBtn, false);
+    var main = document.createElement('div');
+    main.className = 'voice-main';
+    var wave = document.createElement('div');
+    wave.className = 'voice-wave';
+    var bars = [], seed = 7;
+    for (var i = 0; i < 28; i++) {
+      seed = (seed * 37 + 11) % 97;
+      var bar = document.createElement('i');
+      bar.style.height = (5 + (seed % 20)) + 'px';
+      wave.appendChild(bar);
+      bars.push(bar);
+    }
+    var durEl = document.createElement('div');
+    durEl.className = 'voice-dur';
+    durEl.textContent = fmtVoiceDur(duration);
+    main.appendChild(wave);
+    main.appendChild(durEl);
+    row.appendChild(playBtn);
+    row.appendChild(main);
+    var body = document.createElement('span');
+    body.className = 'txt';
+    body.style.display = 'none';
+    body.textContent = label;
+    var ts = document.createElement('span');
+    ts.className = 'ts';
+    ts.textContent = timeNow();
+    var badge = document.createElement('span');
+    badge.className = 'reactions';
+    wrap.appendChild(row);
+    wrap.appendChild(body);
+    wrap.appendChild(ts);
+    wrap.appendChild(badge);
+    messagesEl.appendChild(wrap);
+
+    var audio = new Audio(url);
+    audio.preload = 'metadata';
+    var rec = { el: wrap, who: who, text: label, deleted: false, quote: quote,
+                reactions: { me: null, them: null },
+                voice: { audio: audio, url: url, duration: duration } };
+    msgStore[id] = rec;
+
+    function paintProgress() {
+      var d = duration || audio.duration || 1;
+      var ratio = Math.min(1, audio.currentTime / d);
+      var onCount = Math.round(ratio * bars.length);
+      bars.forEach(function (b, idx) { b.classList.toggle('on', idx < onCount); });
+      durEl.textContent = audio.paused && audio.currentTime === 0
+        ? fmtVoiceDur(duration)
+        : fmtVoiceDur(audio.currentTime) + ' / ' + fmtVoiceDur(duration);
+    }
+    audio.addEventListener('timeupdate', paintProgress);
+    audio.addEventListener('ended', function () {
+      setVoicePlayIcon(playBtn, false);
+      if (voicePlaying && voicePlaying.audio === audio) voicePlaying = null;
+      try { audio.currentTime = 0; } catch (e) {}
+      paintProgress();
+    });
+    ['pointerdown', 'pointerup', 'click'].forEach(function (evName) {
+      playBtn.addEventListener(evName, function (e) { e.stopPropagation(); });
+    });
+    playBtn.addEventListener('click', function () {
+      if (rec.deleted) return;
+      if (audio.paused) {
+        if (voicePreview && voicePreview.audio) { voicePreview.audio.pause(); setVbPlayIcon(false); }
+        if (voicePlaying && voicePlaying.audio !== audio) stopVoicePlayback();
+        var pr = audio.play();
+        if (pr && pr.catch) pr.catch(function () {});
+        setVoicePlayIcon(playBtn, true);
+        voicePlaying = { audio: audio, btn: playBtn };
+      } else {
+        audio.pause();
+        setVoicePlayIcon(playBtn, false);
+        if (voicePlaying && voicePlaying.audio === audio) voicePlaying = null;
+      }
+    });
+    attachMsgGestures(wrap, id);
+    scrollBottom();
+    return id;
+  }
+  function handleVoiceChunk(msg) {
+    if (view !== 'chat' || strangerLeft) return;
+    var id = typeof msg.id === 'string' ? msg.id : null;
+    var total = msg.total, seq = msg.seq;
+    if (!id || !Number.isInteger(total) || total < 1 || total > 24) return;
+    if (!Number.isInteger(seq) || seq < 0 || seq >= total) return;
+    if (typeof msg.data !== 'string' || !msg.data || msg.data.length > 90000) return;
+    var mime = String(msg.mime || '').split(';')[0].trim().toLowerCase();
+    if (['audio/webm', 'audio/mp4', 'audio/ogg', 'audio/mpeg', 'audio/aac'].indexOf(mime) < 0) return;
+    var duration = Number(msg.duration);
+    if (!isFinite(duration) || duration <= 0 || duration > 61) return;
+    var now = Date.now();
+    Object.keys(voiceIncoming).forEach(function (k) {
+      if (now - voiceIncoming[k].at > 30000) delete voiceIncoming[k];
+    });
+    var entry = voiceIncoming[id];
+    if (!entry) {
+      entry = voiceIncoming[id] = { parts: new Array(total), got: 0, total: total, mime: mime, duration: duration, at: now };
+    }
+    if (entry.total !== total || entry.parts[seq] != null) return;
+    entry.parts[seq] = msg.data;
+    entry.got += 1;
+    entry.at = now;
+    if (entry.got < total) return;
+    delete voiceIncoming[id];
+    try {
+      var byteArrays = entry.parts.map(function (b64) {
+        var bin = atob(b64), arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return arr;
+      });
+      var blob = new Blob(byteArrays, { type: entry.mime });
+      if (!blob.size || blob.size > VOICE_MAX_BYTES + 100000) return;
+      appendVoiceMessage('them', URL.createObjectURL(blob), entry.duration, { id: id });
+    } catch (e) { /* malformed audio dropped */ }
+  }
+
+
+  /* ---------- live voice call (WebRTC, signaling via chat WebSocket) ---------- */
+  // STUN first (free, direct peer-to-peer). TURN relay is needed only when
+  // direct connection fails (strict NAT / some mobile networks / China).
+  // TODO(TURN): after Cloudflare TURN is activated on the account, fetch
+  // short-lived credentials from the Worker and push them here, e.g.
+  //   TURN_SERVERS.push({ urls: 'turn:turn.cloudflare.com:3478', username, credential });
+  // Never hard-code long-lived TURN credentials in this public page.
+  var TURN_SERVERS = [];
+  var turnFetchedAt = 0, turnFetchPromise = null;
+  // Fetch short-lived TURN relay credentials from our Worker. Without a
+  // relay, calls between different mobile networks (CGNAT) cannot connect.
+  function ensureTurnCredentials() {
+    if (Date.now() - turnFetchedAt < 3600000 && TURN_SERVERS.length) return Promise.resolve();
+    if (turnFetchPromise) return turnFetchPromise;
+    var url = SERVER_URL.replace(/^wss:/, 'https:').replace(/^ws:/, 'http:').replace(/\/ws$/, '/turn-credentials');
+    turnFetchPromise = fetch(url).then(function (r) { return r.json(); }).then(function (data) {
+      if (data && Array.isArray(data.iceServers) && data.iceServers.length) {
+        TURN_SERVERS = data.iceServers;
+        ICE_SERVERS = ICE_SERVERS.filter(function (x) { return String(x.urls).indexOf('stun:') === 0; }).concat(TURN_SERVERS);
+        turnFetchedAt = Date.now();
+        setCallDebug('relay-ready');
+      }
+    }).catch(function () { /* STUN-only fallback */ }).then(function () { turnFetchPromise = null; });
+    return turnFetchPromise;
+  }
+  var ICE_SERVERS = [
+    { urls: 'stun:stun.cloudflare.com:3478' },
+    { urls: 'stun:stun.l.google.com:19302' },
+    { urls: 'stun:stun1.l.google.com:19302' },
+    { urls: 'stun:stun2.l.google.com:19302' }
+  ].concat(TURN_SERVERS);
+
+  var callState = 'idle'; // idle|outgoing|incoming|connecting|active
+  var callId = null, callPc = null, callStream = null, callMuted = false;
+  var callPendingIce = [], callRingTimer = null, callTimerInt = null, callStartedAt = 0;
+  var callIsCaller = false, callIceRestarted = false, callConnectTimer = null, callDisconnectTimer = null;
+  var callDebug = { stage: '', ice: '', cand: {} };
+  function setCallDebug(stage) {
+    if (stage) callDebug.stage = stage;
+    if (!callDebugEl) return;
+    var c = callDebug.cand, parts = [];
+    ['host','srflx','relay'].forEach(function (k) { if (c[k]) parts.push(k + ':' + c[k]); });
+    callDebugEl.textContent = [callDebug.stage, callDebug.ice, parts.join(' ')].filter(Boolean).join(' · ');
+  }
+
+  function callSupported() {
+    return !!(window.RTCPeerConnection && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  }
+  function fmtDuration(ms) {
+    var s = Math.floor(ms / 1000);
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    return (h ? h + ':' + pad2(m) : pad2(m)) + ':' + pad2(sec);
+  }
+  function refreshCallUi() {
+    if (!callUi) return;
+    var show = callState !== 'idle';
+    callUi.classList.toggle('show', show);
+    callUi.classList.toggle('ringing', callState === 'incoming' || callState === 'outgoing');
+    callAcceptBtn.hidden = callState !== 'incoming';
+    callDeclineBtn.hidden = callState !== 'incoming';
+    callHangupBtn.hidden = !(callState === 'outgoing' || callState === 'connecting' || callState === 'active');
+    callMuteBtn.hidden = !(callState === 'connecting' || callState === 'active');
+    callMuteBtn.classList.toggle('muted', callMuted);
+    $('call-accept-label').textContent = t('callAccept');
+    $('call-decline-label').textContent = t('callDecline');
+    $('call-hangup-label').textContent = callState === 'outgoing' ? t('callCancel') : t('callHangup');
+    $('call-mute-label').textContent = callMuted ? t('callUnmute') : t('callMute');
+    callStatusEl.textContent =
+      callState === 'incoming' ? t('callIncoming') :
+      callState === 'outgoing' ? t('callCalling') :
+      callState === 'connecting' ? t('callConnecting') :
+      callState === 'active' ? t('callActive') : '';
+    if (callState !== 'active') callTimerEl.textContent = '';
+    if (callBtn) callBtn.disabled = strangerLeft || callState !== 'idle';
+  }
+  function callSend(kind, extra) {
+    var payload = { type: 'call', kind: kind, callId: callId };
+    if (extra) for (var k in extra) payload[k] = extra[k];
+    return wsSend(payload);
+  }
+  function stopCallTimers() {
+    if (callRingTimer) { clearTimeout(callRingTimer); callRingTimer = null; }
+    if (callTimerInt) { clearInterval(callTimerInt); callTimerInt = null; }
+    if (callConnectTimer) { clearTimeout(callConnectTimer); callConnectTimer = null; }
+    if (callDisconnectTimer) { clearTimeout(callDisconnectTimer); callDisconnectTimer = null; }
+  }
+  function cleanupCall() {
+    stopCallTimers();
+    if (callPc) { try { callPc.close(); } catch (e) {} callPc = null; }
+    if (callStream) {
+      callStream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) {} });
+      callStream = null;
+    }
+    if (callRemote) { try { callRemote.pause(); } catch (e) {} callRemote.srcObject = null; }
+    callState = 'idle'; callId = null; callMuted = false; callPendingIce = []; callStartedAt = 0;
+    callIsCaller = false; callIceRestarted = false; callDebug = { stage: '', ice: '', cand: {} };
+    setCallDebug('');
+    refreshCallUi();
+  }
+  // End any call locally; notify partner first when asked and still paired.
+  function endCallLocal(notifyKind, toastKey) {
+    if (callState === 'idle') return;
+    if (notifyKind) callSend(notifyKind);
+    cleanupCall();
+    if (toastKey) showToast(t(toastKey));
+  }
+  function turnReady() {
+    return Promise.race([
+      ensureTurnCredentials(),
+      new Promise(function (res) { setTimeout(res, 3000); })
+    ]);
+  }
+  function getMic() {
+    return navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+      video: false
+    });
+  }
+  function startCallTimer() {
+    if (callTimerInt) return;
+    callStartedAt = Date.now();
+    callTimerEl.textContent = fmtDuration(0);
+    callTimerInt = setInterval(function () {
+      callTimerEl.textContent = fmtDuration(Date.now() - callStartedAt);
+    }, 500);
+  }
+  function makePeerConnection() {
+    if (callPc) return callPc;
+    var pc = new RTCPeerConnection({ iceServers: ICE_SERVERS, iceCandidatePoolSize: 4, bundlePolicy: 'max-bundle' });
+    callPc = pc;
+    if (callStream) callStream.getTracks().forEach(function (tr) { pc.addTrack(tr, callStream); });
+    pc.onicecandidate = function (ev) {
+      if (callPc !== pc) return;
+      if (ev.candidate) {
+        var m = / typ (\w+)/.exec(ev.candidate.candidate || '');
+        if (m) { callDebug.cand[m[1]] = (callDebug.cand[m[1]] || 0) + 1; setCallDebug(); }
+      }
+      callSend('ice', { candidate: ev.candidate ? ev.candidate.toJSON() : null });
+    };
+    pc.ontrack = function (ev) {
+      if (!callRemote) return;
+      var stream = (ev.streams && ev.streams[0]) || null;
+      if (!stream && ev.track) { stream = new MediaStream([ev.track]); }
+      if (stream && callRemote.srcObject !== stream) callRemote.srcObject = stream;
+      callRemote.muted = false; callRemote.volume = 1;
+      var pr = callRemote.play(); if (pr && pr.catch) pr.catch(function () {});
+    };
+    pc.oniceconnectionstatechange = function () {
+      if (callPc !== pc) return;
+      callDebug.ice = 'ice:' + pc.iceConnectionState; setCallDebug();
+      if (pc.iceConnectionState === 'failed') tryIceRestartOrFail();
+      else if (pc.iceConnectionState === 'disconnected') {
+        if (callDisconnectTimer) clearTimeout(callDisconnectTimer);
+        callDisconnectTimer = setTimeout(function () {
+          if (callPc === pc && pc.iceConnectionState === 'disconnected') tryIceRestartOrFail();
+        }, 6000);
+      } else if (pc.iceConnectionState === 'connected' || pc.iceConnectionState === 'completed') {
+        if (callDisconnectTimer) { clearTimeout(callDisconnectTimer); callDisconnectTimer = null; }
+      }
+    };
+    pc.onconnectionstatechange = function () {
+      if (callPc !== pc) return;
+      if (pc.connectionState === 'connected') {
+        stopCallTimers();
+        callState = 'active';
+        refreshCallUi();
+        startCallTimer();
+        setCallDebug('connected');
+      } else if (pc.connectionState === 'failed') {
+        tryIceRestartOrFail();
+      } else if (pc.connectionState === 'closed') {
+        endCallLocal(null, 'callEnded');
+      }
+    };
+    return pc;
+  }
+  // One automatic ICE restart (caller re-offers); then fail clearly instead
+  // of sitting on "Connecting..." forever. Without a TURN relay, symmetric
+  // NAT / CGNAT mobile networks cannot connect direct, restart or not.
+  function tryIceRestartOrFail() {
+    if (callState !== 'connecting' && callState !== 'active') return;
+    if (callIsCaller && callPc && !callIceRestarted) {
+      callIceRestarted = true;
+      setCallDebug('ice-restart');
+      showToast(t('callRetrying'));
+      var pc = callPc;
+      pc.createOffer({ iceRestart: true }).then(function (offer) {
+        return pc.setLocalDescription(offer);
+      }).then(function () {
+        callSend('offer', { sdp: { type: pc.localDescription.type, sdp: pc.localDescription.sdp } });
+        armConnectTimeout();
+      }).catch(function () { endCallLocal('hangup', 'callFailed'); });
+    } else if (!callIsCaller && !callIceRestarted) {
+      // Callee cannot restart alone; wait briefly for caller's restart offer.
+      callIceRestarted = true;
+      setCallDebug('waiting-restart');
+      armConnectTimeout();
+    } else {
+      endCallLocal('hangup', 'callFailed');
+    }
+  }
+  function armConnectTimeout() {
+    if (callConnectTimer) clearTimeout(callConnectTimer);
+    callConnectTimer = setTimeout(function () {
+      if (callState === 'connecting') tryIceRestartOrFail();
+    }, 20000);
+  }
+  function flushPendingIce() {
+    if (!callPc || !callPc.remoteDescription) return;
+    var queued = callPendingIce; callPendingIce = [];
+    queued.forEach(function (c) {
+      callPc.addIceCandidate(c).catch(function () {});
+    });
+  }
+  function armRingTimeout() {
+    stopCallTimers();
+    callRingTimer = setTimeout(function () {
+      if (callState === 'outgoing') endCallLocal('cancel', 'callNoAnswer');
+      else if (callState === 'incoming') endCallLocal('decline', null);
+      else if (callState === 'connecting') tryIceRestartOrFail();
+    }, 45000);
+  }
+
+  function startOutgoingCall() {
+    if (callState !== 'idle' || strangerLeft || view !== 'chat') return;
+    if (!callSupported()) { showToast(t('callUnsupported')); return; }
+    callState = 'outgoing';
+    callId = genMsgId();
+    callMuted = false;
+    callIsCaller = true; callIceRestarted = false;
+    setCallDebug('calling');
+    refreshCallUi();
+    Promise.all([getMic(), turnReady()]).then(function (r) { var stream = r[0];
+      if (callState !== 'outgoing') { stream.getTracks().forEach(function (tr) { tr.stop(); }); return; }
+      callStream = stream;
+      makePeerConnection(); // pre-gather ICE while it rings
+      if (!callSend('invite')) { cleanupCall(); showToast(t('toastServer')); return; }
+      armRingTimeout();
+    }).catch(function () {
+      cleanupCall();
+      showToast(t('callMicDenied'));
+    });
+  }
+  function acceptIncomingCall() {
+    if (callState !== 'incoming') return;
+    if (!callSupported()) { endCallLocal('decline', 'callUnsupported'); return; }
+    callState = 'connecting';
+    callIsCaller = false; callIceRestarted = false;
+    setCallDebug('accepted');
+    refreshCallUi();
+    Promise.all([getMic(), turnReady()]).then(function (r) { var stream = r[0];
+      if (callState !== 'connecting') { stream.getTracks().forEach(function (tr) { tr.stop(); }); return; }
+      callStream = stream;
+      makePeerConnection();
+      callSend('accept');
+      armRingTimeout();
+      armConnectTimeout();
+    }).catch(function () {
+      endCallLocal('decline', 'callMicDenied');
+    });
+  }
+  function handleCallSignal(msg) {
+    var kind = msg.kind;
+    if (kind === 'invite') {
+      if (view !== 'chat' || strangerLeft) return;
+      if (callState !== 'idle') {
+        // Busy (or glare: both called at once). Decline theirs; ours continues.
+        wsSend({ type: 'call', kind: 'decline', callId: msg.callId });
+        return;
+      }
+      callState = 'incoming';
+      callId = msg.callId;
+      callMuted = false;
+      callIsCaller = false; callIceRestarted = false;
+      setCallDebug('incoming');
+      refreshCallUi();
+      armRingTimeout();
+      try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+      return;
+    }
+    if (!callId || msg.callId !== callId) return; // stale signal from an old call
+    if (kind === 'accept' && callState === 'outgoing') {
+      callState = 'connecting';
+      setCallDebug('offering');
+      refreshCallUi();
+      armRingTimeout();
+      armConnectTimeout();
+      var pc = makePeerConnection();
+      pc.createOffer().then(function (offer) {
+        return pc.setLocalDescription(offer);
+      }).then(function () {
+        callSend('offer', { sdp: { type: pc.localDescription.type, sdp: pc.localDescription.sdp } });
+      }).catch(function () { endCallLocal('hangup', 'callFailed'); });
+    } else if (kind === 'offer' && (callState === 'connecting' || callState === 'active') && callPc) {
+      setCallDebug('answering');
+      var pc2 = callPc;
+      pc2.setRemoteDescription(msg.sdp).then(function () {
+        flushPendingIce();
+        return pc2.createAnswer();
+      }).then(function (answer) {
+        return pc2.setLocalDescription(answer);
+      }).then(function () {
+        callSend('answer', { sdp: { type: pc2.localDescription.type, sdp: pc2.localDescription.sdp } });
+      }).catch(function () { endCallLocal('hangup', 'callFailed'); });
+    } else if (kind === 'answer' && (callState === 'connecting' || callState === 'active') && callPc) {
+      setCallDebug('answered');
+      callPc.setRemoteDescription(msg.sdp).then(flushPendingIce)
+        .catch(function () { endCallLocal('hangup', 'callFailed'); });
+    } else if (kind === 'ice') {
+      var cand = msg.candidate || null;
+      if (callPc && callPc.remoteDescription) {
+        callPc.addIceCandidate(cand).catch(function () {});
+      } else if (cand) {
+        callPendingIce.push(cand);
+      }
+    } else if (kind === 'decline') {
+      endCallLocal(null, callState === 'outgoing' ? 'callDeclined' : null);
+    } else if (kind === 'cancel') {
+      endCallLocal(null, callState === 'incoming' ? 'callEnded' : null);
+    } else if (kind === 'hangup') {
+      endCallLocal(null, 'callEnded');
+    }
+  }
+  function toggleMute() {
+    if (!callStream) return;
+    callMuted = !callMuted;
+    callStream.getAudioTracks().forEach(function (tr) { tr.enabled = !callMuted; });
+    refreshCallUi();
   }
   /* ---------- animated circuit-board background ---------- */
   var canvas = $('circuit');
@@ -1586,7 +2475,25 @@
     reportBtn.addEventListener('click', reportUser);
     newBtn.addEventListener('click', startNew);
     endBtn.addEventListener('click', endChat);
+    callBtn.addEventListener('click', startOutgoingCall);
+    ensureTurnCredentials();
+    callAcceptBtn.addEventListener('click', acceptIncomingCall);
+    callDeclineBtn.addEventListener('click', function () { endCallLocal('decline', null); });
+    callHangupBtn.addEventListener('click', function () {
+      endCallLocal(callState === 'outgoing' ? 'cancel' : 'hangup', null);
+    });
+    callMuteBtn.addEventListener('click', toggleMute);
+    callUi.addEventListener('click', function () {
+      if (callRemote && callRemote.srcObject) { var pr = callRemote.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    });
     composerEl.addEventListener('submit', onSubmit);
+    if (micBtn) micBtn.addEventListener('click', startRecording);
+    if (vbPlayBtn) vbPlayBtn.addEventListener('click', togglePreviewPlay);
+    if (vbCancelBtn) vbCancelBtn.addEventListener('click', function () { cleanupVoiceNote(); });
+    if (vbActionBtn) vbActionBtn.addEventListener('click', function () {
+      if (voiceState === 'recording') stopRecording();
+      else if (voiceState === 'preview') sendVoiceNote();
+    });
     replyCancelBtn.addEventListener('click', clearReply);
     mmReplyBtn.addEventListener('click', function () {
       var id = menuTargetId; hideMsgMenu(); if (id) setReply(id);

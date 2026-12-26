@@ -4,6 +4,11 @@
 //   client -> server: {type:"find",region:"worldwide",gender:"male"|"female"}
 //                     {type:"message",id,text,replyTo?} {type:"typing"}
 //                     {type:"react",id,emoji|null} {type:"delete",id}
+//                     {type:"call",kind:"invite|accept|decline|cancel|offer|answer|ice|hangup",callId,sdp?,candidate?}
+//                       Live voice (WebRTC) signaling relay, matched pair only.
+//                     {type:"voice",id,seq,total,mime,duration,data}
+//                       Recorded voice note, base64 chunks relayed to matched
+//                       partner only. Never stored on the server.
 // v3: one worldwide pool only. Legacy region values (e.g. "bangladesh"
 // from the old page) are folded into worldwide so old clients still match.
 // Gender is self-declared by the client, never verified. Matching is
@@ -21,6 +26,16 @@ const MAX_MSGS_PER_10S = 20;
 const MAX_QUOTE = 300;
 const REACTION_EMOJIS = ["❤️", "😂", "😮", "😢", "👍"];
 const MSG_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+const CALL_KINDS = ["invite", "accept", "decline", "cancel", "offer", "answer", "ice", "hangup"];
+const MAX_SDP = 20000;
+const MAX_CANDIDATE = 2000;
+// Voice notes: max 60s, chunked base64. 24 chunks x ~64KB data = ~1.15MB
+// base64 ceiling (~860KB audio), far above 60s of 32kbps opus (~240KB).
+const VOICE_MIMES = ["audio/webm", "audio/mp4", "audio/ogg", "audio/mpeg", "audio/aac"];
+const MAX_VOICE_CHUNKS = 24;
+const MAX_VOICE_CHUNK = 90000; // base64 chars per chunk
+const MAX_VOICE_DURATION = 61;
+const BASE64_RE = /^[A-Za-z0-9+/=]+$/;
 
 export default {
   async fetch(request, env) {
@@ -32,6 +47,9 @@ export default {
         return new Response("Expected WebSocket", { status: 426 });
       }
       return stub.fetch(request);
+    }
+    if (url.pathname === "/turn-credentials") {
+      return turnCredentials(env);
     }
     if (url.pathname === "/online") {
       const res = await stub.fetch(new Request("https://do/count"));
@@ -174,6 +192,8 @@ export class Matchmaker {
       lastTyping: 0,
       sentIds: [],
       reactTimes: [],
+      callTimes: [],
+      voiceTimes: [],
     });
     this.send(server, { type: "online", count: this.sockets().length });
     this.broadcastOnline();
@@ -255,6 +275,74 @@ export class Matchmaker {
         this.send(partner, { type: "delete", id });
         break;
       }
+      case "call": {
+        // WebRTC live-voice signaling: relay only to the matched partner.
+        const partner = this.byId(a.partnerId);
+        if (!partner) return;
+        const kind = String(msg.kind || "");
+        if (!CALL_KINDS.includes(kind)) return;
+        const callId = this.normMsgId(msg.callId);
+        if (!callId) return;
+        const now = Date.now();
+        const times = (a.callTimes || []).filter((t) => now - t < 10000);
+        if (times.length >= 120) return; // ICE bursts are normal; flood guard only
+        times.push(now);
+        this.setAtt(ws, { callTimes: times });
+        const out = { type: "call", kind, callId };
+        if (kind === "offer" || kind === "answer") {
+          const sdp = msg.sdp;
+          if (!sdp || typeof sdp !== "object") return;
+          if (sdp.type !== kind) return;
+          if (typeof sdp.sdp !== "string" || !sdp.sdp || sdp.sdp.length > MAX_SDP) return;
+          out.sdp = { type: sdp.type, sdp: sdp.sdp };
+        } else if (kind === "ice") {
+          const c = msg.candidate;
+          if (c === null) {
+            out.candidate = null; // end-of-candidates
+          } else {
+            if (!c || typeof c !== "object") return;
+            if (typeof c.candidate !== "string" || c.candidate.length > MAX_CANDIDATE) return;
+            out.candidate = {
+              candidate: c.candidate,
+              sdpMid: typeof c.sdpMid === "string" ? c.sdpMid.slice(0, 64) : null,
+              sdpMLineIndex: Number.isInteger(c.sdpMLineIndex) ? c.sdpMLineIndex : null,
+              usernameFragment: typeof c.usernameFragment === "string" ? c.usernameFragment.slice(0, 64) : null,
+            };
+          }
+        }
+        this.send(partner, out);
+        break;
+      }
+      case "voice": {
+        // Recorded voice note: relay base64 chunks to matched partner only.
+        // Nothing is stored; chunks pass through and are gone.
+        const partner = this.byId(a.partnerId);
+        if (!partner) return;
+        const id = this.normMsgId(msg.id);
+        if (!id) return;
+        const total = msg.total, seq = msg.seq;
+        if (!Number.isInteger(total) || total < 1 || total > MAX_VOICE_CHUNKS) return;
+        if (!Number.isInteger(seq) || seq < 0 || seq >= total) return;
+        const mime = String(msg.mime || "").split(";")[0].trim().toLowerCase();
+        if (!VOICE_MIMES.includes(mime)) return;
+        const duration = Number(msg.duration);
+        if (!Number.isFinite(duration) || duration <= 0 || duration > MAX_VOICE_DURATION) return;
+        const data = msg.data;
+        if (typeof data !== "string" || !data || data.length > MAX_VOICE_CHUNK) return;
+        if (!BASE64_RE.test(data)) return;
+        const now = Date.now();
+        const times = (a.voiceTimes || []).filter((t) => now - t < 10000);
+        if (times.length >= 60) return; // ~2 full notes per 10s flood guard
+        times.push(now);
+        const patch = { voiceTimes: times };
+        if (seq === 0) {
+          // Register id so the sender can delete the note later.
+          patch.sentIds = [...(a.sentIds || []), id].slice(-50);
+        }
+        this.setAtt(ws, patch);
+        this.send(partner, { type: "voice", id, seq, total, mime, duration, data });
+        break;
+      }
       case "typing": {
         const partner = this.byId(a.partnerId);
         if (!partner) return;
@@ -280,4 +368,61 @@ export class Matchmaker {
   async webSocketError(ws) {
     await this.webSocketClose(ws);
   }
+}
+
+// TURN relay credentials for live voice. Direct STUN-only calls fail on
+// symmetric NAT / CGNAT mobile networks; a relay fixes that.
+// Preferred: Cloudflare TURN (set Worker secrets CF_TURN_KEY_ID and
+// CF_TURN_API_TOKEN after activating Realtime TURN in the dashboard).
+// Fallback: Metered Open Relay static-auth, the vendor's documented
+// no-signup shared-secret scheme (secret is public by design; credentials
+// minted here are time-limited). Media stays DTLS-SRTP encrypted either way.
+async function turnCredentials(env) {
+  const headers = {
+    "Content-Type": "application/json",
+    "Access-Control-Allow-Origin": "*",
+    "Cache-Control": "no-store",
+  };
+  if (env.CF_TURN_KEY_ID && env.CF_TURN_API_TOKEN) {
+    try {
+      const res = await fetch(
+        `https://rtc.live.cloudflare.com/v1/turn/keys/${env.CF_TURN_KEY_ID}/credentials/generate-ice-servers`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${env.CF_TURN_API_TOKEN}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ ttl: 7200 }),
+        }
+      );
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.iceServers) {
+          return new Response(JSON.stringify({ iceServers: data.iceServers, provider: "cloudflare" }), { headers });
+        }
+      }
+    } catch (_) { /* fall through to open relay */ }
+  }
+  const expiry = Math.floor(Date.now() / 1000) + 7200;
+  const username = `${expiry}:tapetalk`;
+  const key = await crypto.subtle.importKey(
+    "raw", new TextEncoder().encode("openrelayprojectsecret"),
+    { name: "HMAC", hash: "SHA-1" }, false, ["sign"]
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(username));
+  const credential = btoa(String.fromCharCode(...new Uint8Array(sig)));
+  const host = "staticauth.openrelay.metered.ca";
+  const iceServers = [{
+    urls: [
+      `turn:${host}:80`,
+      `turn:${host}:80?transport=tcp`,
+      `turn:${host}:443`,
+      `turn:${host}:443?transport=tcp`,
+      `turns:${host}:443?transport=tcp`,
+    ],
+    username,
+    credential,
+  }];
+  return new Response(JSON.stringify({ iceServers, provider: "openrelay" }), { headers });
 }
